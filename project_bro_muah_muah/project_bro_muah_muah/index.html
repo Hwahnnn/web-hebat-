@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kilat Budaya</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Navigasi -->
+    <header>
+      <div class="nav-container">
+        <a href="#beranda" class="brand">Kilat<span>Budaya</span></a>
+        <nav>
+          <a href="#beranda">Beranda</a>
+          <a href="#minigame">Kumpulkan Poin</a>
+          <a href="#buka-pack">Toko & Buka Pack</a>
+          <a href="#galeri">Galeri & Inspect</a>
+          <span class="nav-points-badge">🪙 <span id="nav-points">60</span> Poin</span>
+        </nav>
+      </div>
+    </header>
+
+    <!-- 1. Beranda -->
+    <section id="beranda" class="hero">
+      <span class="badge-top">Proyek Nilai Pancasila • Etika Informasi • Budaya Lokal</span>
+      <h1>Merawat Budaya Nusantara, Menjaga Etika di Ruang Digital</h1>
+      <p>Kumpulkan <strong>Poin Literasi</strong> dari kuis anti-hoaks, buka <strong>Pack Budaya</strong> maupun <strong>Pack Meme</strong></p>
+      <div class="hero-actions">
+        <a href="#minigame" class="btn btn-primary">1. Main Kuis & Cari Poin</a>
+        <a href="#buka-pack" class="btn btn-secondary">2. Buka Pack Kartu</a>
+      </div>
+
+      <div class="pillars">
+        <div class="pillar-card">
+          <h3>1. Nilai Pancasila</h3>
+          <p>Menjadikan kemanusiaan, persatuan, dan musyawarah sebagai pedoman sebelum menyebarkan informasi.</p>
+        </div>
+        <div class="pillar-card">
+          <h3>2. Etika Pengelolaan Informasi</h3>
+          <p>Membiasakan verifikasi konteks, mengecek sumber resmi, serta menghargai hak cipta dan kredit karya.</p>
+        </div>
+        <div class="pillar-card">
+          <h3>3. Seni, Budaya & Literasi Populer</h3>
+          <p>Mengangkat tradisi Nusantara sekaligus meme edukatif sebagai media kampanye anti-hoaks.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Mini Game Interaktif -->
+    <section id="minigame">
+      <div class="section-header">
+        <span class="badge-top">Langkah 1 • Tantangan Literasi Digital</span>
+        <h2>Mini-Game: Saring Sebelum Share</h2>
+        <p class="subtitle">Jawab beruntun untuk mengaktifkan <strong>Bonus Streak</strong>! Gunakan bantuan <strong>50:50</strong> jika ragu.</p>
+      </div>
+
+      <div class="game-container">
+        <div class="game-hud">
+          <div class="hud-group">
+            <span class="hud-pill" id="q-progress">Soal 1 / 10</span>
+            <span class="hud-pill" id="q-lives">❤️❤️❤️</span>
+            <span class="hud-pill streak-badge" id="q-streak">🔥 Streak: 0x</span>
+          </div>
+          <div class="hud-group">
+            <span class="hud-pill">Saldo: <strong id="game-points-display" style="color: var(--primary)">60 Poin</strong></span>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="quiz-progress-bar"></div>
+        </div>
+
+        <div id="game-content"></div>
+      </div>
+    </section>
+
+    <!-- 3. Toko & Buka Pack (Budaya & Meme Terpisah) -->
+    <section id="buka-pack">
+      <div class="section-header">
+        <span class="badge-top">Langkah 2 • Tukar Poin & Buka Kartu 1 per 1</span>
+        <h2>Pack Budaya</h2>
+        <p class="subtitle">Setiap kartu dibuka <strong>satu per satu</strong> dengan efek animasi berbeda untuk tingkatan <em>Biasa, Langka, Menarik,</em> dan <em>Legend</em>.</p>
+      </div>
+
+      <div class="pack-box">
+        <div class="pack-status">
+          <span class="status-pill">🪙 Poin Tersedia: <strong id="pack-points">60</strong> Poin</span>
+          <span class="status-pill">🗂️ Koleksi Terbuka: <strong id="collected-count">0</strong> / <strong id="total-cards-count">11</strong> Kartu</span>
+        </div>
+
+        <div class="packs-group-title">Pack Kearifan Budaya Nusantara</div>
+        <div class="packs-store-grid" id="packs-budaya-grid"></div>
+
+        <div class="packs-group-title" style="color: #246b45">Pack Khusus Meme Literasi & Anti-Hoaks</div>
+        <div class="packs-store-grid" id="packs-meme-grid" style="max-width: 420px; margin: 0 auto 1.5rem"></div>
+
+        <div>
+          <button class="btn btn-secondary" onclick="resetDemo()">Reset Demo (Kembalikan 60 Poin & Kunci Ulang)</button>
+        </div>
+
+        <div id="pack-message" style="margin-top: 1.1rem; font-weight: 700; color: var(--primary)"></div>
+        <div class="pack-results" id="pack-results"></div>
+      </div>
+    </section>
+
+    <!-- 4. Galeri Kartu Koleksi & Inspect -->
+    <section id="galeri">
+      <div class="section-header">
+        <span class="badge-top">Langkah 3 • Koleksi, Bingkai & Inspect</span>
+        <h2>Galeri Kartu Nusantara & Meme</h2>
+        <p class="subtitle">Saring berdasarkan kategori atau kelangkaan, lalu klik kartu untuk <strong>Inspect</strong> detail gambar dan maknanya.</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="setFilter('all', this)">Semua</button>
+        <button class="filter-btn" onclick="setFilter('unlocked', this)">Sudah Didapat</button>
+        <button class="filter-btn" onclick="setFilter('Tradisi', this)">Tradisi</button>
+        <button class="filter-btn" onclick="setFilter('Kuliner', this)">Kuliner</button>
+        <button class="filter-btn" onclick="setFilter('Seni', this)">Seni</button>
+        <button class="filter-btn" onclick="setFilter('Mitologi', this)">Mitologi</button>
+        <button class="filter-btn" onclick="setFilter('Meme', this)">Meme</button>
+        <button class="filter-btn" onclick="setFilter('Nilai Pancasila', this)">Nilai Pancasila</button>
+        <button class="filter-btn" style="border-color: var(--accent); color: var(--primary)" onclick="toggleImageManager()">+ Atur Gambar & Bingkai Kartu</button>
+      </div>
+
+      <div class="cards-grid" id="gallery-grid"></div>
+
+      <!-- Panel Input Gambar & Bingkai Kartu Sendiri -->
+      <div class="editor-panel" id="image-manager" style="display: none">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap">
+          <div>
+            <h3 style="color: var(--primary); font-size: 1.05rem">Kustomisasi Gambar & Bingkai Kartu</h3>
+            <p style="font-size: 0.86rem; color: var(--muted)">Kamu bisa mengunggah <strong>gambar ilustrasi kartu</strong> maupun <strong>bingkai kartu (PNG transparan)</strong> sendiri.</p>
+          </div>
+          <button class="btn btn-secondary" onclick="clearCustomImages()">Reset Semua Kustomisasi</button>
+        </div>
+
+        <div class="editor-grid">
+          <div>
+            <label for="select-card-img">1. Pilih Kartu</label>
+            <select id="select-card-img"></select>
+          </div>
+          <div>
+            <label for="input-card-file">2. Gambar Utama Kartu (Opsional)</label>
+            <input type="file" id="input-card-file" accept="image/*" />
+          </div>
+          <div>
+            <label for="input-card-frame">3. Bingkai Kartu PNG (Opsional)</label>
+            <input type="file" id="input-card-frame" accept="image/*" />
+          </div>
+          <div>
+            <label for="input-card-credit">4. Sumber / Kredit Gambar</label>
+            <input type="text" id="input-card-credit" placeholder="Contoh: Desain Kelompok / Kemendikbud" />
+          </div>
+        </div>
+
+        <div style="margin-top: 1rem; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap">
+          <button class="btn btn-primary" onclick="saveCustomCardAssets()">Simpan ke Kartu</button>
+          <span id="img-save-status" style="font-size: 0.88rem; font-weight: 600; color: var(--success)"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p><strong>Proyek Integrasi Nilai Pancasila, Etika Pengelolaan Informasi, dan Seni-Budaya Lokal</strong></p>
+      <p style="margin-top: 0.35rem">Catatan Etika Informasi: Seluruh gambar kartu dilengkapi sumber/kredit karya dan narasi disusun untuk edukasi literasi digital.</p>
+    </footer>
+
+    <!-- Overlay Animasi Buka Pack 1 per 1 -->
+    <div class="pack-stage-overlay" id="pack-stage">
+      <div class="pack-stage-box" id="pack-stage-box">
+        <div id="pack-stage-content"></div>
+      </div>
+    </div>
+
+    <!-- Modal Inspect Kartu -->
+    <div class="inspect-backdrop" id="inspect-modal" onclick="closeInspectOnBg(event)">
+      <div class="inspect-modal">
+        <button class="modal-close" onclick="closeInspectModal()">✕</button>
+        <div id="inspect-body"></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
